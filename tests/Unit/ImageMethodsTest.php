@@ -925,6 +925,24 @@ final class ImageMethodsTest extends ClientTestCase
         self::assertNull($boxed->score, 'no X-Select-Score header');
     }
 
+    public function testSelectAsOneObjectWithACrispEdge(): void
+    {
+        $photos = $this->client(FakeTransport::image());
+
+        $photos->select(
+            self::fixture('product.png'),
+            box: [100, 30, 120, 260],
+            single: true,
+            smooth: 2,
+            shift: -1.5,
+            hardness: 100,
+        );
+        self::assertSame(
+            'box=100%2C30%2C120%2C260&single=true&smooth=2&shift=-1.5&hardness=100',
+            $this->sent()->query,
+        );
+    }
+
     public function testRestoreFacesReturnsTheCounts(): void
     {
         $photos = $this->client(

@@ -185,7 +185,7 @@ use PhotosSh\Transport\Transport;
  */
 class Photos
 {
-    public const VERSION = '1.4.0';
+    public const VERSION = '1.5.0';
 
     public const DEFAULT_BASE_URL = 'https://api.photos.sh';
 
@@ -811,6 +811,21 @@ class Photos
      * @param string|null                              $background composite onto a colour (`white`, `#rrggbb`);
      *                                                          omit for transparency
      * @param string|null                              $format  output format; `png` by default
+     * @param bool|null                                $single  treat everything selected as one object: the
+     *                                                          faint line the model can leave where two objects
+     *                                                          meet (a bottle in front of its gift box), and
+     *                                                          gaps narrower than about 12 pixels on a 2000
+     *                                                          pixel photo, are closed, and the inside is made
+     *                                                          opaque; the outline stays where it was
+     * @param int|float|null                           $smooth  irons out ripples in the outline, 0 (the API's
+     *                                                          default) to 10; from about 4 it rounds small
+     *                                                          corners
+     * @param int|float|null                           $shift   moves the outline, -10 to 10 pixels: inward when
+     *                                                          negative, outward when positive
+     * @param int|float|null                           $hardness makes the edge crisper, 0 (the API's default,
+     *                                                          the model's soft edge) to 100, about a pixel
+     *                                                          wide; pair it with `single` when the selection
+     *                                                          holds more than one part
      */
     public function select(
         string|Input $image,
@@ -824,12 +839,20 @@ class Photos
         ?string $background = null,
         ?string $format = null,
         ?int $quality = null,
+        ?bool $single = null,
+        int|float|null $smooth = null,
+        int|float|null $shift = null,
+        int|float|null $hardness = null,
     ): SelectResult {
         return new SelectResult($this->postImages('/v1/select', [$image], [
             'point' => array_map(self::numbers(...), $points),
             'exclude' => array_map(self::numbers(...), $exclude),
             'box' => $box !== null ? self::numbers($box) : null,
             'pick' => $pick,
+            'single' => $single,
+            'smooth' => $smooth,
+            'shift' => $shift,
+            'hardness' => $hardness,
             'mask' => $mask,
             'crop' => $crop,
             'padding' => $padding,

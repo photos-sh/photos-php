@@ -6,6 +6,18 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## 1.5.0 (2026-11-30)
+
+- `select()` takes `single`, which treats everything selected as one object:
+  the faint line the model can leave where two objects meet (a bottle in
+  front of its gift box), and gaps narrower than about 12 pixels on a 2000
+  pixel photo, are closed, and the inside is made opaque. It also takes the
+  edge controls of `removeBackground()`: `smooth` (0 to 10), `shift` (-10 to
+  10 pixels) and `hardness` (0 to 100). They come after `quality`, so calls
+  that pass arguments by position are unchanged. Each is sent only when set.
+  A `select` job takes them in `params`. Needs the API of 30 November 2026;
+  an older one answers `400` (`ApiException`, code `bad_request`).
+
 ## 1.4.0 (2026-11-23)
 
 - `removeBackground` takes the cutout's edge: `shift` moves it, in pixels

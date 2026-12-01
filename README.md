@@ -398,6 +398,14 @@ $result = $photos->select(
 );
 
 echo $result->score, "\n";  // how well the model thinks the mask fits, 0 to 1
+
+// A bottle in front of its gift box, as one object with a crisp edge:
+$lot = $photos->select(
+    'lot.jpg',
+    box: [150, 130, 1570, 1630],
+    single: true,                      // close the line the model leaves where the two meet
+    hardness: 100,                     // 0 (soft) to 100 (about a pixel); also smooth and shift
+);
 ```
 
 With `mask: true` the result is the object's mask, which `erase` takes to
